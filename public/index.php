@@ -31,6 +31,7 @@ $routes = [
     ['GET',  '#^/wall$#',                  'wall_index'],
     ['GET',  '#^/notifications$#',         'notifications_index'],
     ['GET',  '#^/health$#',                'health_check'],
+    ['GET', '#^/config-status$#', 'config_status'],
 ];
 
 // Login pages exist only when authentication is on (otherwise they return 404).
@@ -50,7 +51,7 @@ $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
 
 // The health check is called often by monitoring tools:
 // do not create a session file or open capsules for each of those calls.
-if ($path !== '/health') {
+if (!in_array($path, ['/health', '/config-status'], true)) {
     start_session();
 
     // Open due capsules before any page is rendered, so pages always show the current state.

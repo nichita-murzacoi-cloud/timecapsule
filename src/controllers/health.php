@@ -20,3 +20,15 @@ function health_check(): void
     header('Content-Type: application/json');
     echo json_encode($body + ['hostname' => gethostname()], JSON_UNESCAPED_SLASHES);
 }
+
+function config_status(): void
+{
+    $config = mail_delay_config();
+
+    header('Content-Type: application/json');
+    echo json_encode([
+        'mail_delay_seconds' => $config['seconds'],
+        'source' => $config['source'],
+        'ssm_status' => $config['status']
+    ], JSON_UNESCAPED_SLASHES);
+}
