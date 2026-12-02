@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 // Simulated e-mail.
 //
 // The app does not really send e-mails. mail_send() waits a few seconds (like a slow
@@ -18,10 +18,11 @@ function notify_insert(int $capsuleId, int $userId, string $recipient, string $m
 // "Send" an e-mail about a capsule to $recipient.
 function mail_send(array $capsule, string $recipient, string $message): void
 {
-    $delaySeconds = (float) config('MAIL_DELAY_SECONDS', '3');
+    $delaySeconds = mail_delay_config()['seconds'];
     if ($delaySeconds > 0) {
         usleep((int) ($delaySeconds * 1_000_000)); // pretend we talk to a slow mail server
     }
 
     notify_insert((int) $capsule['id'], (int) $capsule['user_id'], $recipient, $message);
 }
+
